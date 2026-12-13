@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>绮光宫 · Venus Atelier</title>
+  <link rel="icon" href="media/crest.svg">
+  <link rel="stylesheet" href="palace.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main id="entrance" class="venus-journey" data-stage="home" aria-labelledby="storeName">
+  <svg aria-hidden="true" width="0" height="0" class="signs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="gleam" viewBox="0 0 24 24"><path d="M10 4c.8 6.5 2.3 8 9 9-6.7 1-8.2 2.5-9 9-1-6.5-2.5-8-9-9 6.5-1 8-2.5 9-9Z"/><path d="M19 1v7M15.5 4.5h7"/></symbol>
+    <symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+    <symbol id="fav" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 5 6-1 12 6c6-7 14-1 9 6Z"/></symbol>
+  </svg>
+  <header class="atelier-header">
+    <a href="#home" class="journey-brand">
+      <svg class="crest" viewBox="0 0 104 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="rimGold" x1=".15" y1="0" x2=".8" y2="1">
+            <stop stop-color="#ba7636"/><stop offset=".16" stop-color="#fff9de"/><stop offset=".38" stop-color="#ffda88"/><stop offset=".59" stop-color="#8c481a"/><stop offset=".87" stop-color="#ffe39f"/><stop offset="1" stop-color="#cf8740"/>
+          </linearGradient>
+          <radialGradient id="lapis" cx=".3" cy=".16" r=".85">
+            <stop stop-color="#476799"/><stop offset=".58" stop-color="#0c203c"/><stop offset=".88" stop-color="#03091b"/><stop offset="1" stop-color="#31446d"/>
+          </radialGradient>
+          <radialGradient id="pearl" cx=".28" cy=".18" r=".85">
+            <stop stop-color="#fff"/><stop offset=".4" stop-color="#ffebaa"/><stop offset="1" stop-color="#945219"/>
+          </radialGradient>
+          <path id="goldOrbit" d="M-2 50a54 16 0 0 0 108 0" transform="rotate(-32 52 50)"/>
+        </defs>
+        <ellipse cx="52" cy="50" rx="54" ry="16" transform="rotate(-32 52 50)" stroke="url(#rimGold)" stroke-width="3"/>
+        <circle cx="52" cy="51" r="35.5" fill="#3a1b0d" stroke="#bd843d"/>
+        <circle cx="52" cy="49" r="34" fill="url(#lapis)" stroke="url(#rimGold)" stroke-width="4"/>
+        <circle cx="52" cy="49" r="29.5" stroke="#ebc67f" stroke-width="1"/>
+        <circle cx="52" cy="49" r="25.5" stroke="#c79955" stroke-dasharray="1 4" stroke-width="2.6"/>
+        <use href="#goldOrbit" stroke="#432209" stroke-width="5"/>
+        <use href="#goldOrbit" stroke="url(#rimGold)" stroke-width="3.6"/>
+        <use href="#goldOrbit" transform="translate(0 -1)" stroke="#fff1b6" stroke-width="1.1"/>
+        <path d="m33 30 19 12 19-12-12 19 12 19-19-12-19 12 12-19Z" fill="url(#rimGold)"/>
+        <path d="M52 2 61 40 85 49 61 58 52 96 43 58 19 49 43 40Z" fill="url(#rimGold)" stroke="#5f3c16" stroke-width="2.8"/>
+        <path d="M52 2 43 40 52 49Z M52 49 61 40 85 49Z" fill="#fff8d9"/>
+        <path d="M52 2 61 40 52 49Z M52 49 61 58 52 96Z" fill="#e1a153"/>
+        <path d="M52 49 43 40 19 49Z M52 49 43 58 52 96Z" fill="#ffdc85"/>
+        <path d="M52 49 61 58 85 49Z M52 49 43 58 19 49Z" fill="#9c561d"/>
+        <path d="M52 2V96M19 49H85" stroke="#fff6c4" stroke-width="1.4"/>
+        <circle cx="52" cy="49" r="6.2" stroke="#a1662a" fill="url(#pearl)"/>
+        <circle cx="87" cy="42.5" r="4.4" fill="url(#pearl)"/>
+      </svg>
+      <span class="brand-type"><strong data-i="brand">绮光宫</strong><small lang="en">VENUS ATELIER</small></span>
+    </a>
+    <nav class="header-route" data-label="navigation">
+      <a href="#home" data-i="palace" aria-current="page">绮光宫</a>
+      <a href="#original" data-i="original">原画橱窗</a>
+      <a href="#shadow" data-i="shadow">绮影换装</a>
+    </nav>
+    <div class="journey-utilities">
+      <button id="homeFavorites" type="button" data-label="favorites" aria-pressed="false"><svg aria-hidden="true"><use href="#fav"/></svg></button>
+      <details class="journey-language">
+        <summary data-label="language"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg><span id="journeyLanguageLabel"></span><i></i></summary>
+        <div class="langset" id="outsideLanguages" role="group" aria-label="Language"></div>
+      </details>
+    </div>
+  </header>
+  <div class="atelier-hero">
+    <div class="couture-sky" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="home-copy">
+        <div class="eyebrow" lang="en"><i></i>VENUS &nbsp; HAUTE COUTURE</div>
+        <h1 id="storeName" tabindex="-1" data-i="hero">金星绮光宫</h1>
+        <p data-i="intro">从原画到高定，与绮衡一起设计新款。</p>
+        <div class="journey-actions">
+          <button class="gilt" id="tryHome" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#gleam"/></svg><span data-i="try">绮衡试用</span></button>
+          <a href="#all" class="outline" id="skipJourney"><span data-i="browse">浏览馆藏</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+        </div>
+      </div>
+      <div class="tour-copy" hidden>
+        <div class="eyebrow" lang="en">VENUS ORBIT</div>
+        <h2 id="palaceTitle" data-i="orbit" tabindex="-1"></h2>
+        <div class="journey-actions"><a href="#all" id="enter" class="gilt" data-i="gallery">服装展馆</a><a class="outline" href="#home" data-i="backHome">返回绮光宫</a></div>
+      </div>
+    </div>
+    <div id="artifactStage" hidden tabindex="0" role="group" aria-describedby="artifactKeys">
+      <img id="scenePoster" alt=""><canvas id="venusCanvas" aria-hidden="true"></canvas>
+      <div class="orbit-tools">
+        <span id="artifactHint"></span>
+        <button type="button" id="orbitMotion" aria-pressed="true"></button>
+        <button type="button" id="artifactReset" data-label="resetView">⟲</button>
+      </div>
+    </div>
+    <p class="sr-only" id="artifactKeys" data-i="keys"></p>
+    <nav class="scene-index" data-label="navigation">
+      <a href="#home" data-label="palace"></a>
+      <a href="#venus" data-label="orbit"></a>
+    </nav>
+    <a href="#venus" class="planet-link" id="returnOrbit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="3.4" transform="rotate(-32 12 12)"/></svg><span data-i="orbit">金星轨道</span></a>
+  </div>
+  <section class="curated" aria-labelledby="curatedTitle">
+    <div class="curated-heading">
+      <h2 id="curatedTitle"><svg aria-hidden="true" viewBox="0 0 28 36"><path d="M14 1 23 18 14 35 5 18Z"/><path d="M14 4Q13 18 0 18Q13 18 14 32Q15 18 28 18Q15 18 14 4" fill="currentColor"/></svg><span data-i="curated">服装图鉴</span></h2>
+      <label class="foyer-search">
+        <svg aria-hidden="true"><use href="#glass"/></svg>
+        <input type="search" id="foyerQuery" maxlength="100" autocomplete="off" data-label="foyerSearchLabel">
+      </label>
+      <div class="switch" id="edition">
+        <button data-edition="all" data-i="all"></button>
+        <button data-edition="original" data-i="original"></button>
+        <button data-edition="shadow" data-i="shadow"></button>
+        <button data-edition="couture" data-i="couture"></button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="facets">
+        <select id="groups" data-label="faction"></select>
+        <output id="count"></output>
+      </div>
+      <div class="order">
+        <select id="sort" data-label="sort">
+          <option value="index" data-i="catalog"></option>
+          <option value="rating" data-i="highest"></option>
+        </select>
+        <button id="bookmark" data-label="favorites"><svg aria-hidden="true"><use href="#fav"/></svg><span data-i="favorites"></span></button>
+      </div>
+    </div>
+    <p id="loading" role="status" data-i="loading"></p>
+    <div class="shelf" id="cards"></div>
+    <nav id="pagination" data-label="pagination" hidden>
+      <button id="prevPage" data-i="prevPage"></button>
+      <select id="pageSelect" data-label="page"></select>
+      <button id="nextPage" data-i="nextPage"></button>
+    </nav>
+    <div class="empty" hidden id="empty"><p id="nothing" role="status"></p><button id="clear" class="outline" data-i="reset"></button></div>
+  </section>
+  <footer><i></i><span>VENUS &nbsp; ATELIER</span><i></i></footer>
+  <dialog id="exhibit" aria-labelledby="piece">
+    <div class="dialog-head">
+      <div><small id="serie"></small><h2 id="piece"></h2></div>
+      <button data-dismiss data-label="close" autofocus>×</button>
+    </div>
+    <div class="tools">
+      <select id="variants" data-label="variants"></select>
+      <div class="switch" id="sheets">
+        <button data-sheet="views" data-i="views"></button>
+        <button data-sheet="parts" data-i="parts"></button>
+      </div>
+    </div>
+    <p id="viewsOnly" role="status" data-i="viewsOnly" hidden></p>
+    <button id="sheet" class="plate" data-label="zoom">
+      <img id="look" alt="">
+      <span id="failed" role="alert" hidden data-i="failedArt"></span>
+      <span class="zoom"><svg aria-hidden="true"><use href="#glass"/></svg> +</span>
+    </button>
+    <div class="tools">
+      <div class="rating"><span data-i="rating"></span><div id="stars"></div></div>
+      <div class="actions">
+        <button id="like"><svg aria-hidden="true"><use href="#fav"/></svg><span></span></button>
+        <a download id="save" data-i="download"></a>
+      </div>
+    </div>
+    <div class="bottom">
+      <button id="prev" data-i="prev"></button>
+      <output id="position"></output>
+      <button id="next" data-i="next"></button>
+    </div>
+  </dialog>
+  <dialog id="viewer" data-label="zoom">
+    <button data-dismiss data-label="close" autofocus>×</button>
+    <div tabindex="0"><img alt="" id="enlarged"></div>
+  </dialog>
+  <dialog id="studio" aria-labelledby="qiheng">
+    <div class="dialog-head">
+      <div><small>QIHENG &nbsp; / &nbsp; ATELIER</small><h2 id="qiheng" data-i="shadow"></h2></div>
+      <button data-dismiss data-label="close" autofocus>×</button>
+    </div>
+    <section id="example">
+      <p class="note" data-i="demo"></p>
+      <select id="examples" data-label="choose"></select>
+    </section>
+    <section id="generate" hidden>
+      <p class="note" data-i="upload"></p>
+      <input id="source" type="file" accept="image/png,image/jpeg,image/webp" data-label="upload">
+      <img id="reference" hidden alt="">
+      <label class="ack"><input type="checkbox" id="consent"><span data-i="consent"></span></label>
+      <button class="gilt" id="design" data-i="generate" disabled></button>
+    </section>
+    <output id="feedback" role="status"></output>
+    <div id="results" hidden>
+      <figure><figcaption data-i="views"></figcaption><button class="plate" data-label="zoom"><img alt="" id="views"></button><a download data-i="download"></a></figure>
+      <figure><figcaption data-i="parts"></figcaption><button class="plate" data-label="zoom"><img alt="" id="parts"></button><a download data-i="download"></a></figure>
+    </div>
+  </dialog>
+  <p id="storageAlert" role="status" hidden data-i="storage"></p>
+  <noscript>请启用 JavaScript 浏览馆藏。 Please enable JavaScript to browse.</noscript>
+</main>
+</body>
+</html>
