@@ -1,37 +1,36 @@
-name: Import verified Venus Atelier collection
+name: Preview on GitHub Pages
 on:
   workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  import:
-    if: github.repository == 'bsur1981/qiguang-palace' && github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
-      - name: Fetch the reviewed draft asset
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          test ! -e site
-          asset=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft == true) | .assets[] | select(.name == "qiguang-palace-v1.0.0.zip") | .id')
-          [[ "$asset" =~ ^[0-9]+$ ]]
-          cd "$RUNNER_TEMP"
-          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset" -H 'Accept: application/octet-stream' > gallery.zip
-          echo '28675f946049fecf7870c91458c98ab00acc31139c56b7da3a01ec37382061e2  gallery.zip' | sha256sum -c -
-          unzip -q gallery.zip
-      - name: Verify and commit the collection
-        run: |
-          set -euo pipefail
-          src="$RUNNER_TEMP/qiguang-palace"
-          (cd "$src" && python3 -B scripts/release.py && python3 -B -m unittest discover -s tests)
-          cp -R "$src"/{.gitignore,NOTICE.md,README.md,README.en.md,docs,scripts,serve.py,site,tests} .
-          git add -- .gitignore NOTICE.md README.md README.en.md docs scripts serve.py site tests
-          test "$(git ls-files | wc -l)" -eq 9565
-          git diff --cached --check
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -qm 'Publish 3,986 outfits with 1,563 component sheets and a standalone gallery'
-          git push origin HEAD:main
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/release.py
+      - run: python3 -B -m unittest discover -s tests
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Publish the gallery
+        id: deploy
+        uses: actions/deploy-pages@v4
