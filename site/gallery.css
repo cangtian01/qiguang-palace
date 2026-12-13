@@ -214,3 +214,20 @@ dialog::backdrop { background:#040915d9; backdrop-filter:blur(7px); }
   #entrance #foyerQuery { padding-right:5px; }
   #entrance .actions > * { padding:0 10px; }
 }
+
+#entrance .home-invite {
+  min-height: 44px;
+  margin-top: 12px;
+  gap: 7px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #f3d59d;
+  text-shadow: 0 1px 4px #000;
+}
+#entrance .home-invite:is(:hover,:focus-visible) span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width:760px) {
+  #entrance .home-invite { margin-top: 6px; font-size: 14px; }
+}

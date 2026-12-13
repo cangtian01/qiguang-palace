@@ -1,4 +1,4 @@
-import { title, t, translate } from './i18n.js';
+import { title, t, translate, initialLocale, applyNames } from './i18n.js';
 import { setupOrbit } from './orbit.js';
 import { setupStudio } from './studio.js';
 
@@ -53,7 +53,7 @@ function showGroups() {
 function styleName(item) {
   const name = title(item.style);
   const kind = t(item.edition);
-  const label = name.startsWith(kind) || /^(Redesign|Original)( |$)/.test(name)
+  const label = name.startsWith(kind) || /^(Redesign|Original|原畫|原画|绮影|綺影)( |$)/.test(name)
     ? name : kind + ' · ' + name;
   const matches = groups.get(item.group).filter(other =>
     title(other.name) === title(item.name) && title(other.style) === name
@@ -328,12 +328,22 @@ function verify(candidate) {
 }
 async function start() {
   el('tryHome').disabled = true;
-  translate(read('language'), localize);
+  let language = initialLocale(read('language'));
+  const changeLanguage = choice => {
+    language = choice;
+    save('language', choice);
+    localize(choice);
+  };
+  translate(language, changeLanguage);
   try {
-    const response = await fetch('data/catalog.json', {credentials:'omit'});
+    const [response, names] = await Promise.all([
+      fetch('data/catalog.json', {credentials:'omit'}),
+      fetch('names.json', {credentials:'omit'}).then(r => r.ok ? r.json() : null).catch(() => null)
+    ]);
     if (!response.ok) throw new Error();
     const candidate = (await response.json()).items;
     verify(candidate);
+    if (names?.names && names.styles && names.factions) applyNames(candidate, names);
     items = candidate;
     for (const item of items) {
       if (!groups.has(item.group)) groups.set(item.group, []);
@@ -342,7 +352,7 @@ async function start() {
     setupStudio(el, items);
     el('tryHome').disabled = false;
     el('loading').hidden = true;
-    localize(read('language'));
+    localize(language);
     if (location.hash) route(true);
   } catch {
     items = [];

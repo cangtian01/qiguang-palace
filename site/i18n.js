@@ -1,4 +1,6 @@
 const labels = {
+    invite:['欢迎来我的主页 cangtian.ai 玩玩','歡迎來我的主頁 cangtian.ai 逛逛','Come explore my homepage at cangtian.ai','私のホームページ cangtian.ai にも遊びに来てください'],
+    pageTitle:['绮光宫 · 服装图鉴','綺光宮 · 服裝圖鑑','Venus Atelier · Fashion Gallery','綺光宮 · 衣装図鑑'],
     foyerSearchLabel:['搜索角色、服装或稀有度','搜尋角色、服裝或稀有度','Character, look or rarity','キャラ・衣装・レア度'],
     pauseMotion:['暂停自转','暫停自轉','Pause rotation','自動回転を一時停止'],
     playMotion:['继续自转','繼續自轉','Resume rotation','自動回転を再開'],
@@ -69,11 +71,34 @@ const locales = ['zh-Hans','zh-Hant','en','ja'];
 const names = ['简体中文','繁體中文','English','日本語'];
 let language = 0;
 export const t = key => labels[key][language];
-export const title = item => language === 2 ? item.en : item.zh;
+const fields = ['zh','hant','en','ja'];
+export const title = item => item[fields[language]] || item.zh;
+export function initialLocale(saved) {
+  const route = new URL(location.href).searchParams.get('lang');
+  const choice = locales.indexOf(route);
+  return choice === -1 ? saved : choice;
+}
+
+export function applyNames(items, table) {
+  // Each published reference ID is the first search tag in this collection.
+  for (const item of items) {
+    for (const [field, row] of [
+      [item.name, table.names[item.tags[0]]],
+      [item.style, table.styles[item.style.zh]],
+      [item.collection, table.factions[item.collection.en]]
+    ]) {
+      if (!Array.isArray(row)) continue;
+      const [hant, ja, en] = row;
+      Object.assign(field, {hant, ja});
+      if (en) field.en = en;
+    }
+  }
+}
 
 export function translate(index, onChange) {
   language = Number.isInteger(index) && names[index] ? index : 0;
   document.documentElement.lang = locales[language];
+  document.title = t('pageTitle');
   document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
   document.querySelectorAll('[data-label]').forEach(el => el.setAttribute('aria-label',t(el.dataset.label)));
   document.querySelector('#foyerQuery').placeholder = t('foyerSearchLabel');
@@ -87,6 +112,11 @@ export function translate(index, onChange) {
     button.onclick = () => {
       menu.open = false;
       menu.querySelector('summary').focus();
+      const url = new URL(location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', locales[i]);
+        history.replaceState(history.state, '', url);
+      }
       onChange(i);
     };
     return button;
