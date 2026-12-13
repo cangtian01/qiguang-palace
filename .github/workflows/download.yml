@@ -1,0 +1,67 @@
+name: Direct ZIP download
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: download-${{ github.event.release.id || 'latest' }}
+  cancel-in-progress: false
+
+jobs:
+  attach:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Verify and attach the stable ZIP without replacing existing assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ github.event.release.id || 'latest' }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          target=qiguang-palace.zip
+          fetch_release() {
+            gh api "$repo/releases/$RELEASE_ID" > release.json
+            jq -e '.draft == false and .prerelease == false' release.json > /dev/null
+          }
+          digest() {
+            jq -r --arg name "$1" '.assets[] | select(.name == $name and .state == "uploaded") | .digest' release.json
+          }
+
+          fetch_release
+          RELEASE_ID=$(jq -er '.id' release.json)
+          tag=$(jq -er '.tag_name | select(test("^[A-Za-z0-9][A-Za-z0-9._+-]*$"))' release.json)
+          source="qiguang-palace-$tag.zip"
+          # A publisher may attach the package shortly after publishing the tag.
+          for attempt in {1..20}; do
+            expected=$(digest "$source")
+            existing=$(digest "$target")
+            if [[ -n "$expected" || -n "$existing" ]]; then break; fi
+            if [[ "$attempt" == 20 ]]; then
+              echo "Missing $source. Attach it and rerun this workflow." >&2
+              exit 1
+            fi
+            sleep 15
+            fetch_release
+          done
+          if [[ -n "$existing" ]]; then
+            [[ "$existing" =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
+            [[ -z "$expected" || "$existing" == "$expected" ]] || exit 1
+            echo "$target already exists on $tag."
+            exit 0
+          fi
+          [[ "$expected" =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
+          id=$(jq -er --arg name "$source" '.assets[] | select(.name == $name) | .id' release.json)
+          gh api -H 'Accept: application/octet-stream' "$repo/releases/assets/$id" > "$target"
+          echo "${expected#sha256:}  $target" | sha256sum --check -
+          gh release upload "$tag" "$target" --repo "$GITHUB_REPOSITORY"
+          fetch_release
+          [[ "$(digest "$target")" == "$expected" ]] || exit 1
+          echo "Verified $target for $tag ($expected)."
