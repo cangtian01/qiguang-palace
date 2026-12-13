@@ -1,10 +1,14 @@
 # 绮光宫 · Venus Atelier
 
-[English](README.en.md) · [图录格式](docs/catalog.md) · [素材与许可](NOTICE.md)
+**[在线体验绮光宫 →](https://cangtian01.github.io/qiguang-palace/)**　[繁體中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hant) · [English](https://cangtian01.github.io/qiguang-palace/?lang=en) · [日本語](https://cangtian01.github.io/qiguang-palace/?lang=ja)
+
+欢迎来我的主页 [cangtian.ai](https://cangtian.ai/) 玩玩，逛逛绮光宫之外的其他应用。
+
+[English README](README.en.md) · [图录格式](docs/catalog.md) · [素材与许可](NOTICE.md)
 
 按角色、服装名或阵营浏览绮光宫的 **3,986 款已上架服装**。打开一件服装，查看正、侧、背三视图，通过款式菜单对照同组的不同剪裁。
 
-![绮光宫首页与馆藏](docs/preview.jpg)
+[![绮光宫首页与馆藏](docs/preview.jpg)](https://cangtian01.github.io/qiguang-palace/)
 
 ## 馆藏 · 2026 年 12 月 13 日
 
@@ -30,7 +34,7 @@ python3 serve.py
 - 试试搜索“怨仇”或“伊404”，也可以按阵营和款式筛选。点击服装即可左右翻页，按 Esc 返回。
 - 切换「原画橱窗」「绮影换装」「高定」，点击三视图或组件图可放大，图片支持单独下载。
 - 收藏和评分按套装记录。再次点击相同星数可清除评分。语言偏好、收藏和评分只保存在当前浏览器的本地存储，清除该站点数据可重置。
-- 界面支持简体中文、繁体中文、英语和日语。作品名称优先使用图录中提供的中英文名称。
+- 界面支持简体中文、繁体中文、英语和日语。可用多种语言搜索角色、服装与款名。部分名称为本项目译名。
 
 ## 绮衡试用
 
@@ -51,6 +55,8 @@ python3 serve.py --studio
 本地服务仅监听 IPv4 回环地址，适合单机预览。请勿通过反向代理、隧道或公网端口共享带有个人密钥的试用服务。
 
 ## 维护馆藏
+
+繁中、日文及部分英文译名在 [names.json](site/names.json) 中维护。依次填写繁中名、日文名和可选的英文名。作品名以首个检索标签中的原画编号索引，款名以简体名索引，阵营以英文名索引。
 
 按[图录格式](docs/catalog.md)编辑 `site/data/catalog.json` 并将已获授权的图片放入 `site/art/`。站点不需要数据库。发布前检查图片内容、分发权、元数据、提交记录和变更清单，再运行以下命令。
 

@@ -1,10 +1,14 @@
 # Venus Atelier · 绮光宫
 
-[简体中文](README.md) · [Catalogue format](docs/catalog.md) · [Notices](NOTICE.md)
+**[Explore the live gallery →](https://cangtian01.github.io/qiguang-palace/?lang=en)**　[简体中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hans) · [繁體中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hant) · [日本語](https://cangtian01.github.io/qiguang-palace/?lang=ja)
+
+You’re welcome to visit my homepage at [cangtian.ai](https://cangtian.ai/) and try my other apps.
+
+[简体中文 README](README.md) · [Catalogue format](docs/catalog.md) · [Notices](NOTICE.md)
 
 Browse **3,986 published outfits** in 2,505 groups, covering 2,522 reference IDs. Compare cuts and inspect each look from the front, side and back. The interactive Venus scene has a still image fallback.
 
-![Venus Atelier and the published collection](docs/preview.jpg)
+[![Venus Atelier and the published collection](docs/preview.jpg)](https://cangtian01.github.io/qiguang-palace/?lang=en)
 
 ## Collection · 13 December 2026
 
@@ -29,7 +33,7 @@ Open [the local gallery](http://127.0.0.1:8000/). If the port is busy, use `pyth
 
 Select **English** from the globe menu. Search for *Implacable* or *207070*, filter by faction and open a look. Use the style menu to compare related outfits. Click a sheet to enlarge it. Use the arrow keys to move between looks and Esc to close. Favourites, ratings and language are stored in this browser only. Click the current star rating to clear it.
 
-The interface supports Simplified Chinese, Traditional Chinese, English and Japanese. The catalogue includes Chinese and English titles where available.
+The interface supports Simplified Chinese, Traditional Chinese, English and Japanese. Search across all four languages. Some names are editorial translations.
 
 ## Try Qiheng
 
@@ -48,6 +52,8 @@ After explicit consent, the server sends the original image to the [OpenAI image
 Keep this single-user server on loopback. Do not expose it through a proxy or tunnel. The project contains no account system, live ratings, analytics, admin console or mini program.
 
 ## Customise and publish
+
+[names.json](site/names.json) stores Traditional Chinese, Japanese and optional English labels. Look up titles by the first search tag (reference ID), styles by Simplified Chinese name and factions by English name.
 
 Replace `site/data/catalog.json` and `site/art/` following the [catalogue guide](docs/catalog.md). Review all rights, metadata, staged files and Git history before publishing. The checks detect some credential patterns and unexpected files. They cannot guarantee privacy or licensing.
 
