@@ -1,6 +1,8 @@
 # Venus Atelier · 绮光宫
 
-**[Explore the live gallery →](https://cangtian01.github.io/qiguang-palace/?lang=en)**　[简体中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hans) · [繁體中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hant) · [日本語](https://cangtian01.github.io/qiguang-palace/?lang=ja)
+**[Explore the live gallery →](https://cangtian01.github.io/qiguang-palace/?lang=en)**　·　**[Download latest ↓](https://github.com/cangtian01/qiguang-palace/releases/latest)**
+
+[简体中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hans) · [繁體中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hant) · [日本語](https://cangtian01.github.io/qiguang-palace/?lang=ja)
 
 You’re welcome to visit my homepage at [cangtian.ai](https://cangtian.ai/) and try my other apps.
 
@@ -22,6 +24,8 @@ Browse **3,986 published outfits** in 2,505 groups, covering 2,522 reference IDs
 The 2,423 earlier designs have three views only. All available sheets and covers are included as web-sized WebP files. This unofficial fashion gallery includes AI-assisted work and interpretations of details hidden in the reference art.
 
 ## Preview locally
+
+Open the [latest release](https://github.com/cangtian01/qiguang-palace/releases/latest). Under **Assets**, download and extract the ZIP file whose name starts with `qiguang-palace-v`.
 
 Run the following in the project directory with Python 3.9 or newer. No packages, accounts or API credentials are required.
 
