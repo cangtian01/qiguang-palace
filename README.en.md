@@ -1,6 +1,6 @@
 # Venus Atelier · 绮光宫
 
-**[Explore the live gallery →](https://cangtian01.github.io/qiguang-palace/?lang=en)**　·　**[Download latest ↓](https://github.com/cangtian01/qiguang-palace/releases/latest)**
+**[Explore the live gallery →](https://cangtian01.github.io/qiguang-palace/?lang=en)**　·　**[Download latest ZIP ↓](https://github.com/cangtian01/qiguang-palace/releases/latest/download/qiguang-palace.zip)**
 
 [简体中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hans) · [繁體中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hant) · [日本語](https://cangtian01.github.io/qiguang-palace/?lang=ja)
 
@@ -25,7 +25,7 @@ The 2,423 earlier designs have three views only. All available sheets and covers
 
 ## Preview locally
 
-Open the [latest release](https://github.com/cangtian01/qiguang-palace/releases/latest). Under **Assets**, download and extract the ZIP file whose name starts with `qiguang-palace-v`.
+Download and extract the [latest ZIP](https://github.com/cangtian01/qiguang-palace/releases/latest/download/qiguang-palace.zip), then open the `qiguang-palace` directory.
 
 Run the following in the project directory with Python 3.9 or newer. No packages, accounts or API credentials are required.
 
@@ -69,5 +69,7 @@ python3 -B scripts/release.py --zip ../qiguang-palace.zip
 ```
 
 Choose a new archive path outside the repository. Review new files before changing the allowlist. The ZIP excludes Git history.
+
+The download link tracks the release marked Latest on GitHub. Attach `qiguang-palace.zip` before publishing for immediate availability. If you attach `qiguang-palace-<tag>.zip`, the [download workflow](.github/workflows/download.yml) checks its SHA-256 digest and adds a copy under the stable name after publication. The original stays available.
 
 Serve the contents of `site/` at a domain root or project subpath. For GitHub Pages, select **Settings → Pages → GitHub Actions**, then manually run **Actions → Preview on GitHub Pages**. Only the static site is deployed. No model credentials are needed. See [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [the manual workflow](.github/workflows/pages.yml).
