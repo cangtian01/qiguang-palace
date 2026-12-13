@@ -13,7 +13,7 @@ from validate_catalog import validate, validate_art, validate_svg
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXED = set("""
-.gitignore .github/workflows/pages.yml
+.gitignore .github/workflows/pages.yml .github/workflows/download.yml
 README.md README.en.md NOTICE.md docs/catalog.md docs/preview.jpg docs/studio.png
 serve.py scripts/release.py scripts/validate_catalog.py
 tests/test_catalog.py tests/test_serve.py tests/test_release.py
