@@ -3,6 +3,7 @@
 import argparse
 import os
 import hashlib
+import json
 import re
 import sys
 import zipfile
@@ -16,7 +17,7 @@ FIXED = set("""
 README.md README.en.md NOTICE.md docs/catalog.md docs/preview.jpg docs/studio.png
 serve.py scripts/release.py scripts/validate_catalog.py
 tests/test_catalog.py tests/test_serve.py tests/test_release.py
-site/index.html site/palace.css site/gallery.css site/app.js site/studio.js
+site/index.html site/names.json site/palace.css site/gallery.css site/app.js site/studio.js
 site/i18n.js site/orbit.js site/venus-scene.mjs site/data/catalog.json
 site/media/crest.svg site/media/palace-couture.webp site/media/venus-atelier-orbit.webp
 site/media/venus-clouds.webp site/vendor/three.LICENSE.txt
@@ -40,6 +41,9 @@ def check_text(name, text):
             raise ValueError(f"{label} detected in {name}")
     if name.startswith("site/"):
         clean = text.replace("http://www.w3.org/2000/svg", "")
+        if name == "site/index.html":
+            welcome = '<a class="home-invite" href="https://cangtian.ai/" target="_blank" rel="noopener noreferrer">'
+            clean = clean.replace(welcome, "<a>", 1)
         clean = clean.replace("http://www.w3.org/1999/xhtml", "")
         if re.search(r"(?i)(?:https?|wss?|file)://|(?:src|href)\s*=\s*['\"]/|url\(['\"]?/", clean):
             raise ValueError(f"Unexpected non-relative URL in {name}")
@@ -71,12 +75,36 @@ def files(root):
         yield name
 
 
+def check_names(site):
+    """Check the translation table against the published entries."""
+    table = json.loads((site / "names.json").read_text(encoding="utf-8"))
+    items = json.loads((site / "data/catalog.json").read_text(encoding="utf-8"))["items"]
+    allowed = {
+        "names": {row["tags"][0] for row in items if row["tags"]},
+        "factions": {row["collection"]["en"] for row in items},
+        "styles": {row["style"]["zh"] for row in items}
+    }
+    if not isinstance(table, dict) or table.keys() != allowed.keys():
+        raise ValueError("Unexpected translation sections")
+    for section, keys in allowed.items():
+        entries = table[section]
+        if not isinstance(entries, dict) or not entries.keys() <= keys:
+            raise ValueError(f"Unlisted {section} in translation table")
+        for translations in entries.values():
+            if not isinstance(translations, list) or len(translations) not in (2, 3):
+                raise ValueError(f"Expected two or three translations for {section}")
+            if not all(isinstance(v, str) and v.strip() and v.isprintable()
+                       and not re.search(r"[<>]|://", v) for v in translations):
+                raise ValueError(f"Invalid text in {section}")
+
+
 def check(root):
     public = set(files(root))
     missing = FIXED - public
     if missing:
         raise ValueError(f"Missing file: {min(missing)}")
     count, images = validate(root / "site")
+    check_names(root / "site")
     for name in sorted(public):
         path = root / name
         if name.startswith("site/art/"):
