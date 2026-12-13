@@ -1,6 +1,8 @@
 # 绮光宫 · Venus Atelier
 
-**[在线体验绮光宫 →](https://cangtian01.github.io/qiguang-palace/)**　[繁體中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hant) · [English](https://cangtian01.github.io/qiguang-palace/?lang=en) · [日本語](https://cangtian01.github.io/qiguang-palace/?lang=ja)
+**[在线体验绮光宫 →](https://cangtian01.github.io/qiguang-palace/)**　·　**[下载最新版 ↓](https://github.com/cangtian01/qiguang-palace/releases/latest)**
+
+[繁體中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hant) · [English](https://cangtian01.github.io/qiguang-palace/?lang=en) · [日本語](https://cangtian01.github.io/qiguang-palace/?lang=ja)
 
 欢迎来我的主页 [cangtian.ai](https://cangtian.ai/) 玩玩，逛逛绮光宫之外的其他应用。
 
@@ -22,6 +24,8 @@
 这些成品对应 2,522 个原画编号，按关联款归为 2,505 组。2,423 款早期作品仅有三视图。馆藏使用网页展示尺寸的 WebP 图片，随仓库提供封面及现有展图。本站为非官方服装设计图鉴，展图包含 AI 辅助创作和对不可见细节的设计推演。
 
 ## 在本机打开
+
+打开[最新版发布页](https://github.com/cangtian01/qiguang-palace/releases/latest)，在 **Assets** 中下载文件名以 `qiguang-palace-v` 开头的 ZIP 压缩包并解压。
 
 在项目根目录运行以下命令。需要 Python 3.9 或更新版本，无需安装第三方包、注册或填写密钥。
 
