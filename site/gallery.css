@@ -23,6 +23,7 @@ button:disabled { opacity: .5; cursor: default !important; }
 #entrance .hero-copy p { text-wrap: balance; }
 #entrance .hero-copy h1 { line-height: 1.3; }
 #entrance .journey-language summary { min-width: 44px; }
+.foyer-search { width: clamp(268px,22vw,360px); }
 #entrance #foyerQuery { padding: 0 16px 0 44px; font-size: 16px; }
 .foyer-search svg { position:absolute; left:15px; top:12px; opacity:.7; pointer-events:none; }
 #entrance :is(.switch,.toolbar,.tools,.bottom,.dialog-head,.actions,.order,.facets,.rating,.ack) {
@@ -157,7 +158,6 @@ dialog::backdrop { background:#040915d9; backdrop-filter:blur(7px); }
 }
 @media (max-width:850px) {
   .curated-heading { flex-wrap:wrap; }
-  .foyer-search { flex:1; min-width:180px; }
   #entrance .switch button { padding:0 12px; }
   #entrance .order { margin-left:auto; }
 }
@@ -166,7 +166,6 @@ dialog::backdrop { background:#040915d9; backdrop-filter:blur(7px); }
   #entrance .curated-heading { gap:12px; }
   #entrance .curated-heading h2 { font-size:24px; gap:5px; }
   #entrance .curated-heading h2 svg { width:18px; }
-  #entrance .foyer-search { flex:1; min-width:130px; }
   #entrance #edition { width:100%; }
   #entrance .order { width:100%; justify-content:space-between; }
   #entrance .toolbar { gap:4px; margin-bottom:10px; }
@@ -205,6 +204,7 @@ dialog::backdrop { background:#040915d9; backdrop-filter:blur(7px); }
 }
 
 @media (max-width:1090px) {
+  .foyer-search { flex:1 1 268px; min-width:min(100%,268px); }
   .curated-heading { flex-wrap:wrap; }
   #entrance #edition { width:100%; }
 }
