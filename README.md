@@ -1,6 +1,6 @@
 # 绮光宫 · Venus Atelier
 
-**[在线体验绮光宫 →](https://cangtian01.github.io/qiguang-palace/)**　·　**[下载最新版 ↓](https://github.com/cangtian01/qiguang-palace/releases/latest)**
+**[在线体验绮光宫 →](https://cangtian01.github.io/qiguang-palace/)**　·　**[下载最新版 ZIP ↓](https://github.com/cangtian01/qiguang-palace/releases/latest/download/qiguang-palace.zip)**
 
 [繁體中文](https://cangtian01.github.io/qiguang-palace/?lang=zh-Hant) · [English](https://cangtian01.github.io/qiguang-palace/?lang=en) · [日本語](https://cangtian01.github.io/qiguang-palace/?lang=ja)
 
@@ -25,7 +25,7 @@
 
 ## 在本机打开
 
-打开[最新版发布页](https://github.com/cangtian01/qiguang-palace/releases/latest)，在 **Assets** 中下载文件名以 `qiguang-palace-v` 开头的 ZIP 压缩包并解压。
+下载并解压[最新版 ZIP](https://github.com/cangtian01/qiguang-palace/releases/latest/download/qiguang-palace.zip)，进入 `qiguang-palace` 目录。
 
 在项目根目录运行以下命令。需要 Python 3.9 或更新版本，无需安装第三方包、注册或填写密钥。
 
@@ -72,6 +72,8 @@ python3 -B scripts/release.py --zip ../qiguang-palace.zip
 ```
 
 检查器验证图录、站点文件清单和常见凭据特征。它不能识别所有敏感信息或确认授权。新增项目文件后请先人工审阅，再更新 [发布清单](scripts/release.py)。打包只接受仓库外尚不存在的 ZIP 路径，不收录 Git 历史。
+
+首页的下载链接始终取自 GitHub 标为 Latest 的正式版。可在发布前直接附上 `qiguang-palace.zip`。若附件名为 `qiguang-palace-<标签>.zip`，[下载工作流](.github/workflows/download.yml) 会在正式版发布后校验 SHA-256，添加固定文件名的副本并保留原包。
 
 ## 发布静态演示
 
